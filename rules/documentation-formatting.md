@@ -57,9 +57,34 @@ but not part of the main flow, with a bold label prefix:
 
 ## 6. Copy-Paste Deliverables
 
-Text someone will paste somewhere else — an email, a chat message, a PR
-comment, a commit message drafted for a person — goes inside a fenced code
-block, written as plain text (numbered lines and dashes, no `**bold**`).
-Rendered markdown loses its formatting or picks up stray characters when
-copied. Keep notes about the text (which files to attach, who it is for)
-outside the block.
+Text someone will paste somewhere else goes inside a fenced code block, so it
+copies exactly as written: rendered output loses its formatting or picks up
+stray characters when copied. Keep notes about the text (which files to
+attach, who it is for, an `@mention` that will notify someone) outside the
+block. The format depends on where the text is pasted.
+
+### Destinations that render Markdown
+
+GitHub issue and PR comments and PR descriptions: write raw Markdown
+(headings, `**bold**`, lists, tables, inline code) inside a fence tagged
+`markdown`. The copy keeps the marks and GitHub renders them.
+
+- Tag the fence `markdown`, never `text` or no tag.
+
+- Write the Markdown marks themselves. Plain sentences in a `markdown` block
+  paste as plain text.
+
+- Refer to issues and PRs of the same repository as `#123`: GitHub turns it
+  into a link.
+
+- If the text has code fences of its own, use a four-backtick outer fence.
+
+### Destinations that do not render Markdown
+
+Email, Teams or Slack messages, and a commit message drafted for a person:
+plain text (numbered lines and dashes, no `**bold**`) in a fence tagged
+`text`. Markdown marks would show up there as stray characters.
+
+> **Note:** when the person asks for a specific format ("give it to me as a
+> Markdown block"), that request wins over the destination, whatever the
+> text is for.
