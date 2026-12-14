@@ -145,7 +145,7 @@ standards document.
 | `javascript-standards.md` | Module pattern, naming, AJAX, DOM/event handling |
 | `git-workflow.md` | Branch naming, compilation code, PR-only workflow, merge-conflict check, PR/code-review checklist |
 | `repo-structure.md` | Generated-project repo layout, release process pointer, APEX export strategy |
-| `documentation-formatting.md` | Markdown conventions for standalone docs — headings, lists, dividers, callouts |
+| `documentation-formatting.md` | Markdown conventions for standalone docs — headings, lists, dividers, callouts — and the format of copy-paste text (GitHub comments vs email/chat) |
 | `error-handling.md` | Layer separation between `raise_application_error` (business packages) and `apex_error.add_error` (APEX layer) |
 | `language.md` | English for identifiers, code comments, and every standards file; what may use the team's language |
 | `testing.md` | utPLSQL suite naming/structure, what needs a test, fixture isolation and `--%rollback(manual)`, what the CI gate must enforce |
