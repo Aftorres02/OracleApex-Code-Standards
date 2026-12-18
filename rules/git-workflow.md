@@ -31,13 +31,36 @@ This keeps branches, tickets, and deployed scripts traceable to each other.
 
 ## 3. Pull Request Workflow
 
-1. Branch from `main` using the convention in §1.
+1. Branch from `main` using the convention in §1 (see "Creating the branch" below).
 2. Write code adhering to the standards in `.claude/rules/`.
 3. Commit with descriptive messages.
 4. Open a PR and fill out `.github/pull_request_template.md`.
 5. Wait for peer review and a green CI `test` check — never merge on a red or missing one (`testing.md` §5).
 
 **Every change reaches `main` through a branch and a PR — no exceptions.** That includes doc-only fixes, one-line changes, and submodule pointer bumps (`git submodule update --remote .claude`). Never commit or push directly to `main`.
+
+### Creating the branch
+
+Fetch first, then cut the branch from the remote `main` with `--no-track`:
+
+```bash
+git fetch origin
+git switch -c TF-145-fix-invoice-totals --no-track origin/main
+```
+
+Without `--no-track`, a branch cut from `origin/main` gets `origin/main` as its upstream. A plain `git push`, or a GUI client's push dialog (Fork, for example), then targets `main` instead of a new remote branch. Branch protection rejects it (`GH006: Protected branch update failed`), but only after the push was attempted. Cutting the branch from an up-to-date local `main` (`git switch main && git pull`, then `git switch -c <branch>`) is also fine: a local start point sets no upstream.
+
+Publish the branch with its own upstream on the first push:
+
+```bash
+git push -u origin TF-145-fix-invoice-totals
+```
+
+A branch already tracking `main` by mistake does not need to be recreated. Remove the upstream, then push it as above:
+
+```bash
+git branch --unset-upstream TF-145-fix-invoice-totals
+```
 
 ### Resolving merge conflicts
 
